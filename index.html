@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <title>Good Night Hemaa</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Quicksand:wght@600&display=swap" rel="stylesheet">
   <style>
     body {
       height: 100vh;
       margin: 0;
       padding: 0;
       font-family: 'Quicksand', 'Segoe UI', sans-serif;
-      background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
+      background: radial-gradient(ellipse at 40% 18%, #a1c4fdcc 0%, #c2e9ffc0 60%, #7f53ac 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -22,154 +23,165 @@
       left: 0; top: 0;
       width: 100vw; height: 100vh;
       pointer-events: none;
-      z-index: 2;
+      z-index: 10;
     }
     .heart {
       position: absolute;
-      width: 22px;
-      height: 22px;
+      font-size: 2.1rem;
       pointer-events: none;
-      animation: fall linear infinite;
-      opacity: 0.8;
+      animation: fall linear infinite, sway 2.5s ease-in-out infinite alternate;
+      filter: drop-shadow(0 2px 7px #4055aa80);
+      text-shadow: 0 0 7px #5ebbe888, 0 4px 18px #0006;
+      will-change: transform;
     }
     @keyframes fall {
-      from { transform: translateY(-40px) scale(1); opacity: 1; }
-      70% { opacity: 0.95; }
-      to { transform: translateY(100vh) scale(0.85); opacity: 0.7; }
+      from { transform: translateY(-40px) scale(1); opacity: 0.92; }
+      80% { opacity: 0.95;}
+      to { transform: translateY(100vh) scale(0.88); opacity: 0.75; }
     }
-    /* Pure CSS Heart Shape */
-    .heart-shape {
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      display: block;
-      top: 0; left: 0;
-    }
-    .heart-shape:before,
-    .heart-shape:after {
-      content: "";
-      position: absolute;
-      width: 12px;
-      height: 19px;
-      background: #ee4c7c;
-      border-radius: 12px 12px 0 0;
-      transform: rotate(-45deg);
-      top: 0;
-      left: 5px;
-      box-shadow: 0 1px 4px #e0286388;
-    }
-    .heart-shape:after {
-      left: -5px;
-      transform: rotate(45deg);
+    @keyframes sway {
+      from { margin-left: 0; }
+      to { margin-left: 44px; }
     }
     .card {
-      background: rgba(255,255,255,0.18);
-      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.30);
-      backdrop-filter: blur(9px);
-      border-radius: 16px;
-      border: 1.5px solid rgba(255,255,255,0.28);
-      padding: 2.6rem 2.3rem 2rem 2.3rem;
-      max-width: 340px;
+      background: rgba(255,255,255,0.22);
+      box-shadow: 0 10px 36px rgba(31,38,135,0.22), 0 1.5px 32px #6e8efb30;
+      backdrop-filter: blur(13px);
+      border-radius: 28px;
+      border: 2px solid rgba(255,255,255,0.31);
+      padding: 2.9rem 2.6rem 2.2rem 2.6rem;
+      max-width: 380px;
       text-align: center;
       animation: pop-in 1.2s cubic-bezier(.8,-0.2,.3,1.4);
       position: relative;
-      z-index: 5;
+      z-index: 99;
+      margin-top: 6vh;
     }
     @keyframes pop-in {
-      0% { transform: scale(0.6); opacity: 0; }
+      0% { transform: scale(0.7); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
     .first-line {
-      font-size: 1.15rem;
-      color: #bb2b6e;
+      font-size: 1.28rem;
+      color: #3049d1;
+      font-family: 'Orbitron', 'Roboto', sans-serif;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 1.1rem;
-      margin-top: -0.8rem;
+      letter-spacing: 1.1px;
+      margin-bottom: 1.15rem;
+      margin-top: -0.7rem;
+      text-shadow:
+        0 1px 7px #b1d0ff77,
+        0 0 22px #2e93fa88,
+        0 4px 10px #7092ee44;
+      filter: drop-shadow(0 3px 7px #b5bbfe70);
+      text-align: center;
+      /* Simulate some 3D effect */
+      transform: perspective(38px) scaleY(1.03);
     }
     .gn-prompt {
-      font-size: 1.02rem;
-      margin: 0.6rem 0 1rem;
-      color: #c72561;
-      font-weight: 600;
-      letter-spacing: 1px;
-      opacity: 0.8;
+      font-size: 1.09rem;
+      margin: 0.7rem 0 1.15rem 0;
+      color: #008eb2;
+      font-family: 'Orbitron', 'Quicksand', sans-serif;
+      font-weight: 700;
+      text-shadow: 0 2px 10px #bdf4ff77;
+      letter-spacing: 1.1px;
+      opacity: 0.97;
     }
     .input-label {
-      font-size: 1.03rem;
-      color: #5644b2;
-      margin-bottom: 0.55rem;
+      font-size: 1.01rem;
+      color: #3444b2;
+      margin-bottom: 0.48rem;
       font-weight: 500;
       display: block;
+      font-family: 'Quicksand', Sans-Serif;
     }
     input[type="text"] {
-      width: 85%;
-      padding: 0.57rem 0.8rem;
-      border-radius: 8px;
-      border: 1px solid #a777e3;
-      font-size: 1.01rem;
-      margin-bottom: 0.7rem;
+      width: 88%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid #9fbffc;
+      font-size: 1.04rem;
+      margin-bottom: 0.8rem;
       margin-top: 0.2rem;
+      background: #ebf4fdbe;
+      box-shadow: 0 1.5px 7px #c2e9ff40;
+      outline: none;
+      font-family: 'Quicksand', sans-serif;
+      transition: border 0.2s;
+    }
+    input[type="text"]:focus {
+      border: 2px solid #63a4ff;
     }
     button {
-      padding: 0.52rem 2rem;
-      border-radius: 9px;
-      background: linear-gradient(90deg,#7f53ac,#647dee);
+      padding: 0.6rem 2.25rem;
+      border-radius: 11px;
+      background: linear-gradient(90deg,#4f74fd,#76c3ff 76%);
       color: white;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      font-family: 'Orbitron', 'Quicksand', sans-serif;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       border: none;
-      box-shadow: 0 2px 6px #5c258d40;
-      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 2px 10px #706bb737;
+      transition: background 0.23s, transform 0.22s, box-shadow 0.2s;
       cursor: pointer;
+      margin-bottom: 4px;
     }
     button:hover {
-      background: linear-gradient(90deg,#f7971e,#ffd200);
-      color: #5c258d;
-      transform: scale(1.05);
+      background: linear-gradient(90deg,#1ac8fc,#fdcbf1 99%);
+      color: #3049d1;
+      transform: scale(1.06);
+      box-shadow: 0 7px 15px #1ac8fc30;
     }
     .surprise-heading {
       display: none;
-      font-size: 1.02rem;
-      margin: 1rem 0 0.5rem 0;
-      color: #c72561;
+      font-size: 1.04rem;
+      margin: 1.11rem 0 0.45rem 0;
+      color: #0257d7;
+      font-family: 'Orbitron', 'Quicksand', sans-serif;
       font-weight: 700;
-      letter-spacing: 1px;
-      opacity: 0.85;
+      letter-spacing: 1.08px;
+      opacity: 0.83;
+      text-shadow: 0 1px 13px #a3d7fa80;
     }
     .popup {
       display: none;
       position: fixed;
-      z-index: 9999;
+      z-index: 1999;
       left: 0; top: 0;
       width: 100vw; height: 100vh;
-      background: rgba(48,13,94,0.16);
+      background: rgba(48,13,94,0.12);
       align-items: center; justify-content: center;
     }
     .popup-content {
-      background: linear-gradient(135deg,#ffd6e0,#e0c3fc);
-      border-radius: 20px;
-      padding: 2rem 1.3rem;
-      color: #ee4c7c;
-      font-size: 1.48rem;
+      background: linear-gradient(135deg,#e6f7ff,#f1faee);
+      border-radius: 22px;
+      padding: 2.3rem 1.6rem 2.1rem 1.6rem;
+      color: #3049d1;
+      font-size: 1.54rem;
       font-weight: bold;
-      box-shadow: 0 6px 20px rgba(171,115,253,0.22);
+      font-family: 'Orbitron', 'Quicksand', sans-serif;
+      box-shadow: 0 7px 28px 0 #8ae0ff4f;
       text-align: center;
-      max-width: 350px;
+      max-width: 370px;
       animation: pop-in 0.9s cubic-bezier(.8,-0.2,.3,1.4);
+      text-shadow: 0 0 21px #96efff90, 0 1px 10px #addec16f;
+      letter-spacing: 1.07px;
+      filter: drop-shadow(0 3px 6px #b5baff74);
     }
     .close-btn {
-      font-size: 1.35rem;
-      color: #ca46ad;
-      margin-top: 1.2rem;
+      font-size: 1.43rem;
+      color: #34a1e0;
+      margin-top: 1.3rem;
       background: none;
       border: none;
       cursor: pointer;
       font-weight: bold;
-      transition: color 0.2s;
+      transition: color 0.22s;
+      font-family: 'Orbitron', sans-serif;
     }
-    .close-btn:hover { color: #6d20b3; }
+    .close-btn:hover { color: #1ac8fc; }
   </style>
 </head>
 <body>
@@ -179,7 +191,7 @@
       good night hemaa nd ur voice is soo sweet so say gn here I'll listen
     </div>
     <div class="gn-prompt">
-      if you say gn to me, you see big surprise here!
+      no i can't listen atleast send reply here,if u type gn or good night, you see big surprise here!🥳🤯
     </div>
     <div class="input-label">
       and plz say good night to me here:
@@ -187,7 +199,7 @@
     <input type="text" id="gninput" placeholder="Type here..." autocomplete="off">
     <button onclick="handleGN()">Say GN</button>
     <div class="surprise-heading" id="surpriseHeading">
-      if u type gn or good night u see predictable, surprise here!
+      
     </div>
   </div>
   <div class="popup" id="popup">
@@ -212,23 +224,27 @@
       document.getElementById('popup').style.display = "none";
       document.getElementById('gninput').value = "";
     }
-
-    // Heart rain overlay using pure CSS shapes
+    // Heart rain using emoji
     function createHearts() {
       const rainContainer = document.getElementById("rain");
-      const numHearts = 36;
+      const numHearts = 42; // Increase for more, decrease for less
       rainContainer.innerHTML = "";
       for (let i = 0; i < numHearts; i++) {
-        let heart = document.createElement("div");
+        let heart = document.createElement("span");
         heart.className = "heart";
+        heart.textContent = "💓";
         heart.style.left = Math.random() * window.innerWidth + "px";
-        heart.style.animationDuration = (1 + Math.random()*1.5) + "s";
-        heart.style.animationDelay = (Math.random() * 3) + "s";
-        heart.style.opacity = (0.6 + Math.random()*0.4);
-        // Pure CSS heart shape
-        let heartSpan = document.createElement("span");
-        heartSpan.className = "heart-shape";
-        heart.appendChild(heartSpan);
+        heart.style.animationDuration = (1.22 + Math.random() * 1.2) + "s";
+        heart.style.animationDelay = (Math.random() * 3.5) + "s";
+        heart.style.opacity = (0.66 + Math.random() * 0.34);
+        heart.style.fontSize = (1.5 + Math.random() * 1.5) + "rem";
+        // Slight random sway offset
+        heart.style.setProperty('--sway', (Math.random() * 28 + 7) + "px");
+        // Custom sway
+        heart.style.animationName = "fall, sway";
+        heart.style.animationTimingFunction = "linear, ease-in-out";
+        heart.style.animationDuration = heart.style.animationDuration + ", 2.5s";
+        heart.style.animationDelay = heart.style.animationDelay + ", 0s";
         rainContainer.appendChild(heart);
       }
     }
