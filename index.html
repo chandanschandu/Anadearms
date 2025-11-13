@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Say Good Night</title>
+  <title>Good Night Hemaa</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body {
@@ -14,15 +14,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       position: relative;
+      overflow: hidden;
     }
     .rain {
       position: fixed;
       left: 0; top: 0;
       width: 100vw; height: 100vh;
       pointer-events: none;
-      z-index: 1000;
+      z-index: 2;
     }
     .heart {
       position: absolute;
@@ -30,15 +30,41 @@
       height: 22px;
       pointer-events: none;
       animation: fall linear infinite;
+      opacity: 0.8;
     }
     @keyframes fall {
       from { transform: translateY(-40px) scale(1); opacity: 1; }
       70% { opacity: 0.95; }
-      to { transform: translateY(100vh) scale(0.85); opacity: 0.65; }
+      to { transform: translateY(100vh) scale(0.85); opacity: 0.7; }
+    }
+    /* Pure CSS Heart Shape */
+    .heart-shape {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      display: block;
+      top: 0; left: 0;
+    }
+    .heart-shape:before,
+    .heart-shape:after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 19px;
+      background: #ee4c7c;
+      border-radius: 12px 12px 0 0;
+      transform: rotate(-45deg);
+      top: 0;
+      left: 5px;
+      box-shadow: 0 1px 4px #e0286388;
+    }
+    .heart-shape:after {
+      left: -5px;
+      transform: rotate(45deg);
     }
     .card {
       background: rgba(255,255,255,0.18);
-      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.30);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.30);
       backdrop-filter: blur(9px);
       border-radius: 16px;
       border: 1.5px solid rgba(255,255,255,0.28);
@@ -47,38 +73,46 @@
       text-align: center;
       animation: pop-in 1.2s cubic-bezier(.8,-0.2,.3,1.4);
       position: relative;
-      z-index: 5001;
+      z-index: 5;
     }
     @keyframes pop-in {
       0% { transform: scale(0.6); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    h1 {
-      font-size: 2.1rem;
-      color: #5c258d;
-      margin-bottom: 1rem;
+    .first-line {
+      font-size: 1.15rem;
+      color: #bb2b6e;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.1rem;
+      margin-top: -0.8rem;
+    }
+    .gn-prompt {
+      font-size: 1.02rem;
+      margin: 0.6rem 0 1rem;
+      color: #c72561;
+      font-weight: 600;
       letter-spacing: 1px;
-      text-shadow: 0 1px 10px #eee;
-      font-weight: bold;
+      opacity: 0.8;
     }
     .input-label {
-      font-size: 1.04rem;
+      font-size: 1.03rem;
       color: #5644b2;
       margin-bottom: 0.55rem;
-      font-weight: 600;
+      font-weight: 500;
       display: block;
     }
     input[type="text"] {
       width: 85%;
-      padding: 0.58rem 0.8rem;
+      padding: 0.57rem 0.8rem;
       border-radius: 8px;
       border: 1px solid #a777e3;
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       margin-bottom: 0.7rem;
       margin-top: 0.2rem;
     }
     button {
-      padding: 0.55rem 2rem;
+      padding: 0.52rem 2rem;
       border-radius: 9px;
       background: linear-gradient(90deg,#7f53ac,#647dee);
       color: white;
@@ -117,8 +151,9 @@
       background: linear-gradient(135deg,#ffd6e0,#e0c3fc);
       border-radius: 20px;
       padding: 2rem 1.3rem;
-      color: #363636;
-      font-size: 1.22rem;
+      color: #ee4c7c;
+      font-size: 1.48rem;
+      font-weight: bold;
       box-shadow: 0 6px 20px rgba(171,115,253,0.22);
       text-align: center;
       max-width: 350px;
@@ -140,8 +175,15 @@
 <body>
   <div class="rain" id="rain"></div>
   <div class="card">
-    <h1>Good Night!</h1>
-    <div class="input-label">and plz say good night to me here:</div>
+    <div class="first-line">
+      good night hemaa nd ur voice is soo sweet so say gn here I'll listen
+    </div>
+    <div class="gn-prompt">
+      if you say gn to me, you see big surprise here!
+    </div>
+    <div class="input-label">
+      and plz say good night to me here:
+    </div>
     <input type="text" id="gninput" placeholder="Type here..." autocomplete="off">
     <button onclick="handleGN()">Say GN</button>
     <div class="surprise-heading" id="surpriseHeading">
@@ -171,28 +213,22 @@
       document.getElementById('gninput').value = "";
     }
 
-    // Heart rain overlay effect
+    // Heart rain overlay using pure CSS shapes
     function createHearts() {
       const rainContainer = document.getElementById("rain");
-      const numHearts = 33;
-      // Heart SVG path as data URI
-      const heartSVG = encodeURI(
-        `<svg viewBox="0 0 32 29" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M23.6,2.3c-2.4,0-4.6,1.2-6,3.2C15,3.5,12.8,2.3,10.4,2.3C6.1,2.3,2.8,5.6,2.8,9.9c0,5,5.1,8.8,10.7,14
-                      c0.5,0.5,1.2,0.5,1.8,0c5.6-5.2,10.7-9,10.7-14C29.2,5.6,25.9,2.3,23.6,2.3z"
-            fill="#ee4c7c" stroke="#e02863" stroke-width="1.2"/>
-        </svg>`
-      );
+      const numHearts = 36;
       rainContainer.innerHTML = "";
       for (let i = 0; i < numHearts; i++) {
         let heart = document.createElement("div");
         heart.className = "heart";
         heart.style.left = Math.random() * window.innerWidth + "px";
-        heart.style.animationDuration = (1 + Math.random()*1.2) + "s";
-        heart.style.animationDelay = (Math.random() * 2.5) + "s";
+        heart.style.animationDuration = (1 + Math.random()*1.5) + "s";
+        heart.style.animationDelay = (Math.random() * 3) + "s";
         heart.style.opacity = (0.6 + Math.random()*0.4);
-        heart.innerHTML = `<img src="data:image/svg+xml;utf8,${heartSVG}" width="22" height="22" style="pointer-events:none; display:block;" alt="heart">`;
+        // Pure CSS heart shape
+        let heartSpan = document.createElement("span");
+        heartSpan.className = "heart-shape";
+        heart.appendChild(heartSpan);
         rainContainer.appendChild(heart);
       }
     }
