@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Say Good Night</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .rain {
+      position: fixed;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    .heart {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      from { transform: translateY(-40px) scale(1); opacity: 1; }
+      70% { opacity: 0.95; }
+      to { transform: translateY(100vh) scale(0.85); opacity: 0.65; }
+    }
+    .card {
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.30);
+      backdrop-filter: blur(9px);
+      border-radius: 16px;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      padding: 2.6rem 2.3rem 2rem 2.3rem;
+      max-width: 340px;
+      text-align: center;
+      animation: pop-in 1.2s cubic-bezier(.8,-0.2,.3,1.4);
+      position: relative;
+      z-index: 5001;
+    }
+    @keyframes pop-in {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    h1 {
+      font-size: 2.1rem;
+      color: #5c258d;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 10px #eee;
+      font-weight: bold;
+    }
+    .input-label {
+      font-size: 1.04rem;
+      color: #5644b2;
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+      display: block;
+    }
+    input[type="text"] {
+      width: 85%;
+      padding: 0.58rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #a777e3;
+      font-size: 1.02rem;
+      margin-bottom: 0.7rem;
+      margin-top: 0.2rem;
+    }
+    button {
+      padding: 0.55rem 2rem;
+      border-radius: 9px;
+      background: linear-gradient(90deg,#7f53ac,#647dee);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: none;
+      box-shadow: 0 2px 6px #5c258d40;
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    button:hover {
+      background: linear-gradient(90deg,#f7971e,#ffd200);
+      color: #5c258d;
+      transform: scale(1.05);
+    }
+    .surprise-heading {
+      display: none;
+      font-size: 1.02rem;
+      margin: 1rem 0 0.5rem 0;
+      color: #c72561;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0.85;
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(48,13,94,0.16);
+      align-items: center; justify-content: center;
+    }
+    .popup-content {
+      background: linear-gradient(135deg,#ffd6e0,#e0c3fc);
+      border-radius: 20px;
+      padding: 2rem 1.3rem;
+      color: #363636;
+      font-size: 1.22rem;
+      box-shadow: 0 6px 20px rgba(171,115,253,0.22);
+      text-align: center;
+      max-width: 350px;
+      animation: pop-in 0.9s cubic-bezier(.8,-0.2,.3,1.4);
+    }
+    .close-btn {
+      font-size: 1.35rem;
+      color: #ca46ad;
+      margin-top: 1.2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    .close-btn:hover { color: #6d20b3; }
+  </style>
+</head>
+<body>
+  <div class="rain" id="rain"></div>
+  <div class="card">
+    <h1>Good Night!</h1>
+    <div class="input-label">and plz say good night to me here:</div>
+    <input type="text" id="gninput" placeholder="Type here..." autocomplete="off">
+    <button onclick="handleGN()">Say GN</button>
+    <div class="surprise-heading" id="surpriseHeading">
+      if u type gn or good night u see predictable, surprise here!
+    </div>
+  </div>
+  <div class="popup" id="popup">
+    <div class="popup-content" id="popup-content"></div>
+    <button class="close-btn" onclick="closePopup()">× Close</button>
+  </div>
+  <script>
+    function handleGN() {
+      var txt = document.getElementById('gninput').value.toLowerCase().trim();
+      var popup = document.getElementById('popup');
+      var content = document.getElementById('popup-content');
+      var heading = document.getElementById('surpriseHeading');
+      if (txt === "gn" || txt === "good night") {
+        heading.style.display = "block";
+        content.textContent = "ur dumb 😉";
+        popup.style.display = "flex";
+      } else {
+        heading.style.display = "none";
+      }
+    }
+    function closePopup() {
+      document.getElementById('popup').style.display = "none";
+      document.getElementById('gninput').value = "";
+    }
+
+    // Heart rain overlay effect
+    function createHearts() {
+      const rainContainer = document.getElementById("rain");
+      const numHearts = 33;
+      // Heart SVG path as data URI
+      const heartSVG = encodeURI(
+        `<svg viewBox="0 0 32 29" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M23.6,2.3c-2.4,0-4.6,1.2-6,3.2C15,3.5,12.8,2.3,10.4,2.3C6.1,2.3,2.8,5.6,2.8,9.9c0,5,5.1,8.8,10.7,14
+                      c0.5,0.5,1.2,0.5,1.8,0c5.6-5.2,10.7-9,10.7-14C29.2,5.6,25.9,2.3,23.6,2.3z"
+            fill="#ee4c7c" stroke="#e02863" stroke-width="1.2"/>
+        </svg>`
+      );
+      rainContainer.innerHTML = "";
+      for (let i = 0; i < numHearts; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (1 + Math.random()*1.2) + "s";
+        heart.style.animationDelay = (Math.random() * 2.5) + "s";
+        heart.style.opacity = (0.6 + Math.random()*0.4);
+        heart.innerHTML = `<img src="data:image/svg+xml;utf8,${heartSVG}" width="22" height="22" style="pointer-events:none; display:block;" alt="heart">`;
+        rainContainer.appendChild(heart);
+      }
+    }
+    createHearts();
+    window.addEventListener("resize", () => {
+      createHearts();
+    });
+  </script>
+</body>
+</html>
